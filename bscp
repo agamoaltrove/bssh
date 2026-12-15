@@ -1,13 +1,13 @@
 #!/bin/bash
-### bscp - SCP wrapper (sources bssh.sh for common logic)
+### bscp - SCP wrapper (sources bssh for common logic)
 ### author: Agamo
 set -o pipefail
 set -f
 
-bscp_version="1.0.0"
+bscp_version="1.0.1"
 
 SCRIPT_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
-source "$SCRIPT_DIR/bssh.sh"
+source "$SCRIPT_DIR/bssh"
 
 show_version() {
   printf 'version %s\n' "$bscp_version"
@@ -22,7 +22,7 @@ show_usage() {
 show_help() {
   cat << HELP
 bscp - author: Agamo - $(show_version)
-SCP wrapper (sources bssh.sh for host definitions)
+SCP wrapper (sources bssh for host definitions)
 
 Usage: bscp <local_path> remote:<remote_path>
        bscp remote:<remote_path> <local_path>
@@ -35,7 +35,7 @@ Examples:
   bscp ./file.txt remote:/tmp/
   bscp remote:/var/log/app.log ./logs/
 
-Dependencies: yq, fzf, sshpass (inherited from bssh.sh)
+Dependencies: yq, fzf, sshpass (inherited from bssh)
 
   bscp help, --help, -h               show this help text
 HELP

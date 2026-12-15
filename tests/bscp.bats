@@ -4,7 +4,7 @@ load 'test_helper'
 setup() {
   export BSSH_NO_MAIN=1
   export HOSTS_FILE="${BATS_TEST_DIRNAME}/fixtures/hosts.yml"
-  source "${BATS_TEST_DIRNAME}/../bscp.sh"
+  source "${BATS_TEST_DIRNAME}/../bscp"
   MOCKBIN="$BATS_TMPDIR/mockbin"
   mkdir -p "$MOCKBIN"
   cat > "$MOCKBIN/scp" <<'EOF'

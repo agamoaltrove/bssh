@@ -3,7 +3,7 @@
 ### author: Agamo
 set -o pipefail
 
-bssh_version="1.0.0"
+bssh_version="1.0.1"
 
 HOSTS_FILE="$HOME/.bssh.yml"
 

@@ -50,7 +50,7 @@ BSSH_DEBUG=1 bssh       # connect with verbose SSH output
 
 ## bscp
 
-SCP wrapper. Sources `bssh.sh` for shared logic (host file parsing, host selection). Copies files to/from remote hosts using the same host definitions.
+SCP wrapper. Sources `bssh` for shared logic (host file parsing, host selection). Copies files to/from remote hosts using the same host definitions.
 
 ### Synopsis
 

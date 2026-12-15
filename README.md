@@ -41,15 +41,14 @@ git clone <repo-url> ~/bssh
 cd ~/bssh
 
 # 2. Make executable
-chmod +x bssh.sh bscp.sh
+chmod +x bssh bscp
 
-# 3a. Symlink into PATH (or whatever path you use for your tools)
-ln -sf "$PWD/bssh.sh" ~/.local/bin/bssh
-ln -sf "$PWD/bscp.sh" ~/.local/bin/bscp
+# 3. Copy into PATH
+mkdir -p ~/.local/bin
+cp bssh bscp ~/.local/bin/
 
-# 3b. Or add aliases to your .bashrc
-echo "alias bssh='$PWD/bssh.sh'" >> ~/.bashrc
-echo "alias bscp='$PWD/bscp.sh'" >> ~/.bashrc
+# Make sure ~/.local/bin is in your $PATH, e.g. add to ~/.bashrc or ~/.profile:
+# export PATH="$HOME/.local/bin:$PATH"
 ```
 
 Install dependencies (Debian/Ubuntu):
@@ -196,7 +195,7 @@ Pick one and bssh connects using the deduced auth method — key, password, jump
 
 ### bscp — copy files to/from a remote host
 
-`bscp` is the SCP counterpart of `bssh`. It sources `bssh.sh` for the host list, so every host defined in `~/.bssh.yml` is available.
+`bscp` is the SCP counterpart of `bssh`. It sources `bssh` for the host list, so every host defined in `~/.bssh.yml` is available.
 
 Remote paths must use the `remote:` prefix. At runtime, `remote:` is replaced with the selected host's address (`$HOST_HOST:`), so you don't have to type the hostname every time.
 
@@ -246,7 +245,7 @@ The host line uses a random high-contrast color at every launch. The route line 
 - **Loading**: `load_host` extracts fields into `HOST_*` variables and deduces the auth method from the `auth` block fields (`key`/`pass`)
 - **Connection**: dispatches to the right `ssh_*` function (`ssh_key`, `ssh_password`, `ssh_key_passphrase`, `ssh_manual`)
 - **Jump**: when `jump` is set, `build_proxy_command` builds a nested `ProxyCommand` chain from all jump `auth` blocks, and the target SSH command tunnels through them
-- **SCP**: `bscp.sh` sources `bssh.sh`, replaces `remote:` with the selected host, then calls `scp` with the matching auth method
+- **SCP**: `bscp` sources `bssh`, replaces `remote:` with the selected host, then calls `scp` with the matching auth method
 
 ## License
 
